@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Reels Agent</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--line:#273451;--txt:#f4f6ff;--muted:#aab5ce;--a:#8b7cff;--b:#29d3b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#20244a 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,Arial}
+header{padding:24px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:0}header p{margin:5px 0 0;color:var(--muted)}main{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:linear-gradient(145deg,#18223b,#11192b);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+h2{font-size:18px;margin:0 0 15px}.muted{color:var(--muted)}label{display:block;margin:13px 0 7px;color:#d8def0}
+input,select,textarea{width:100%;border:1px solid #344361;border-radius:10px;padding:12px;background:#0d1528;color:var(--txt);font:inherit}
+textarea{min-height:95px;resize:vertical}button{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(90deg,var(--a),#5f9cff);color:white;font-weight:700;font-size:14px;cursor:pointer;margin:12px 7px 0 0}
+button.secondary{background:#263653}button.green{background:linear-gradient(90deg,#159e83,#27c7a7)}
+button:disabled{opacity:.55;cursor:wait}.status{padding:10px 12px;border-radius:10px;background:#0d1528;color:var(--muted);margin-top:12px;min-height:40px}
+#result{white-space:pre-wrap;line-height:1.7}.scene{padding:12px;margin:10px 0;background:#0d1528;border:1px solid var(--line);border-radius:10px}
+video{width:100%;max-height:360px;background:#05070d;border-radius:12px;margin-top:12px}
+.pill{font-size:12px;color:#b9ffe9;background:#123d38;padding:6px 10px;border-radius:20px}
+.full{grid-column:1/-1}.small{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){main{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div><h1>🎬 AI REELS AGENT</h1><p>Hindi Script • Voice Preview • Video Workspace</p></div><span class="pill" id="health">सर्वर जाँच रहे हैं…</span></header>
+<main>
+<section class="card">
+<h2>1. अपनी Reel तैयार करें</h2>
+<label>वीडियो का विषय</label><textarea id="topic" placeholder="जैसे: मेहनत करने वालों की सफलता की कहानी"></textarea>
+<label>वीडियो की शैली</label><select id="style"><option>Motivational</option><option>Educational</option><option>Storytelling</option><option>Facts</option><option>Comedy</option><option>Business</option></select>
+<label>वीडियो की लंबाई</label><select id="seconds"><option value="15">15 सेकंड</option><option value="30">30 सेकंड</option><option value="45" selected>45 सेकंड</option><option value="60">60 सेकंड</option><option value="90">90 सेकंड</option></select>
+<button id="generate">✨ हिंदी स्क्रिप्ट बनाएँ</button><div class="status" id="status">तैयार। विषय लिखकर स्क्रिप्ट बनाएँ।</div>
+</section>
+<section class="card">
+<h2>2. वीडियो क्लिप जोड़ें</h2>
+<p class="muted">अपने फोन से MP4/MOV वीडियो चुनें। अभी यह क्लिप इस ब्राउज़र में Preview होगी।</p>
+<label>वीडियो अपलोड करें</label><input id="videoFile" type="file" accept="video/*">
+<video id="preview" controls playsinline></video>
+<div class="row"><button class="secondary" id="clearVideo">वीडियो हटाएँ</button></div>
+<p class="small">नोट: क्लिप अपलोड अभी सर्वर पर सेव नहीं होती; यह केवल आपके ब्राउज़र में Preview है।</p>
+</section>
+<section class="card full">
+<h2>3. AI स्क्रिप्ट और दृश्य</h2>
+<div id="result" class="muted">आपकी स्क्रिप्ट यहाँ दिखाई देगी।</div>
+<div class="row"><button class="green" id="speak">🔊 हिंदी Voice सुनें</button><button class="secondary" id="copy">स्क्रिप्ट कॉपी करें</button></div>
+</section>
+<section class="card full">
+<h2>4. Captions और Hashtags</h2>
+<div id="extras" class="muted">स्क्रिप्ट बनने के बाद यहाँ कैप्शन और हैशटैग आएँगे।</div>
+</section>
+<section class="card full">
+<h2>अभी की स्थिति</h2>
+<p class="muted">यह पहला वेब कंट्रोल पैनल है। स्क्रिप्ट बनाने के लिए सर्वर पर GEMINI_API_KEY सेट होना आवश्यक है। हिंदी Voice बटन आपके ब्राउज़र की उपलब्ध Hindi speech voice इस्तेमाल करता है। Automatic cutting, music mixing, subtitle timing और final MP4 rendering अगला backend चरण है—यह पेज अभी उन कामों को पूरा होने का दावा नहीं करता।</p>
+</section>
+</main>
+<script>
+let currentScript="";
+const $=id=>document.getElementById(id);
+async function checkHealth(){try{const r=await fetch('/api/health');const d=await r.json();$('health').textContent=d.keyConfigured?'सर्वर ऑनलाइन • AI Key सेट':'सर्वर ऑनलाइन • AI Key बाकी';}catch{$('health').textContent='सर्वर से कनेक्शन नहीं';}}
+checkHealth();
+$('generate').addEventListener('click',async()=>{
+ const topic=$('topic').value.trim(); if(!topic){$('status').textContent='पहले वीडियो का विषय लिखें।';return;}
+ $('generate').disabled=true;$('status').textContent='स्क्रिप्ट बनाई जा रही है…';$('result').textContent='कृपया प्रतीक्षा करें…';
+ try{
+  const r=await fetch('/api/script',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,style:$('style').value,seconds:Number($('seconds').value)})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'स्क्रिप्ट नहीं बन सकी');
+  const x=d.result||{};currentScript=x.voiceover||'';
+  $('result').innerHTML='';
+  const title=document.createElement('h3');title.textContent=x.title||'आपकी Reel';$('result').append(title);
+  const voice=document.createElement('p');voice.textContent=currentScript;$('result').append(voice);
+  (x.scenes||[]).forEach(s=>{const box=document.createElement('div');box.className='scene';const strong=document.createElement('b');strong.textContent=(s.time||'')+' — '+(s.caption||'दृश्य');const p=document.createElement('p');p.textContent=s.visual||'';box.append(strong,p);$('result').append(box);});
+  $('extras').textContent=(x.youtube_description||'')+'\n\n'+(x.hashtags||[]).join(' ');
+  $('status').textContent='स्क्रिप्ट सफलतापूर्वक तैयार हुई।';
+ }catch(e){$('status').textContent=e.message;$('result').textContent='त्रुटि: '+e.message;}
+ finally{$('generate').disabled=false;}
+});
+$('speak').onclick=()=>{if(!currentScript){$('status').textContent='पहले स्क्रिप्ट बनाएँ।';return;}if(!('speechSynthesis'in window)){ $('status').textContent='इस ब्राउज़र में Voice उपलब्ध नहीं है।';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(currentScript);u.lang='hi-IN';u.rate=0.95;speechSynthesis.speak(u);};
+$('copy').onclick=async()=>{if(!currentScript)return;$('status').textContent='स्क्रिप्ट कॉपी करने की कोशिश…';try{await navigator.clipboard.writeText(currentScript);$('status').textContent='स्क्रिप्ट कॉपी हो गई।';}catch{$('status').textContent='कॉपी उपलब्ध नहीं; स्क्रिप्ट को दबाकर चुनें।';}};
+let videoUrl=null;
+$('videoFile').onchange=()=>{const f=$('videoFile').files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);$('preview').src=videoUrl;};
+$('clearVideo').onclick=()=>{$('preview').removeAttribute('src');$('preview').load();$('videoFile').value='';if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=null;};
+</script>
+</body></html>
